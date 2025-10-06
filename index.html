@@ -2,309 +2,455 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>UrbanSEVA – Trusted Home Services</title>
+  <title>UrbanSEVA | Trusted Home Services</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Urbanic-inspired fonts and icons -->
+  <!-- Urbanic-inspired font & icons -->
   <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
   <style>
     :root {
-      --urbanic-gradient: linear-gradient(90deg,#fae6e7 0%,#f8fafc 100%);
-      --urbanic-cta: #ffb2ac;
-      --urbanic-blue: #006AFF;
-      --urbanic-pink: #ffb2ac;
-      --urbanic-yellow: #ffc542;
-      --urbanic-bghover: #f2f2ff;
-      --urbanic-shadow: 0 2px 24px 0 rgba(68,8,96,.08);
-      --urbanic-btn: linear-gradient(90deg,#ffc542 60%,#ffb2ac 100%);
+      --urbanic-main: #005cef;
+      --urbanic-aux1: #ffb2ac;
+      --urbanic-aux2: #ffe36c;
+      --urbanic-bg: linear-gradient(110deg,#ffe5ec 0,#f8fafc 55%,#e2ecfc 100%);
+      --urbanic-card: #fff;
+      --urbanic-shadow: 0 6px 32px 0 rgba(80,40,110,.08);
+      --urbanic-radius: 28px;
+      --urbanic-bar: #fff;
+      --bar-shadow: 0 -2px 18px #30233b16;
+      --urbanic-tabactive: #ffe36c;
     }
+    *{box-sizing:border-box;}
     body {
       margin: 0;
       font-family: 'Nunito Sans', Arial, sans-serif;
-      background: var(--urbanic-gradient);
-      color: #30223b;
+      background: var(--urbanic-bg);
+      color: #1c2241;
       min-height: 100vh;
+      padding-bottom: 65px;
+      transition: background .35s;
     }
     header {
-      padding: 0 0 1.1rem 0;
       background: #fff;
-      border-bottom-left-radius: 56px 36px;
-      border-bottom-right-radius: 56px 36px;
-      box-shadow: var(--urbanic-shadow);
+      border-radius: 0 0 3em 3em/0 0 2em 2em;
+      box-shadow: 0 4px 22px 0 #bdc4ff15;
+      padding: 1.1em 0 0.1em 0;
+      margin-bottom: 1.8em;
+      text-align:center;
     }
     .urbanic-logo {
-      font-size: 2.4rem;
-      letter-spacing: .04em;
+      font-size: 2.1rem;
       font-weight: 900;
+      color: var(--urbanic-main);
       text-transform: lowercase;
-      color: var(--urbanic-blue);
-      padding: 1rem 0 0.2rem 0;
-      text-align: center;
-      font-family: inherit;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      letter-spacing: .03em;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
     }
     .urbanic-logo i {
-      color: var(--urbanic-pink);
-      margin-right: 0.32em;
+      color: var(--urbanic-aux1);
+      font-size: 1.18em;
+      margin-right: .29em;
     }
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      font-weight: 600;
-      font-size: 1.08rem;
-      margin: .3rem 0 0 0;
-      padding-bottom: .7rem;
+    .hero-banner {
+      padding: .7em 1.2em 1.4em 1.2em;
+      text-align:center;
     }
-    nav a {
-      color: #30223b;
-      text-decoration: none;
-      border-radius: 12px;
-      padding: 0.28em 1em;
-      transition: background .19s, color .19s;
-    }
-    nav a.active, nav a:hover {
-      background: var(--urbanic-yellow);
-      color: #00212c;
-    }
-    .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-top: 2.3rem;
-      padding: 1rem 1rem 2rem 1rem;
-    }
-    .hero h1 {
-      font-size: 2.2rem;
-      line-height: 1.2;
+    .hero-banner h1 {
+      font-size: 2.1rem;
       font-weight: 900;
-      max-width: 600px;
-      margin: .6em auto .2em auto;
-      letter-spacing: -.03em;
-      color: var(--urbanic-blue);
+      letter-spacing: -.01em;
+      color: var(--urbanic-main);
+      margin: 0 0 .38em 0;
     }
-    .hero-desc {
-      margin-bottom: 1.2em;
-      font-size: 1.18rem;
-      color: #4b3b56;
-      max-width: 460px;
-      margin-left: auto;
-      margin-right: auto;
+    .hero-banner p {
+      color: #453752;
+      font-size: 1.15em;
+      max-width: 420px;
+      margin: 0 auto 1.7em auto;
+      font-weight: 500;
     }
-    .cta {
-      display: inline-block;
-      font-weight: 900;
-      font-size: 1.11rem;
-      letter-spacing: .01em;
-      color: #ffffff;
-      padding: 1em 2.2em;
+    .cta-btn {
+      background: linear-gradient(90deg,#ffe36c 50%,#ffb2ac 100%);
+      color: #1c2241;
+      font-weight: 800;
+      padding: 1.12em 2.5em;
       border: none;
-      border-radius: 36px;
-      background: var(--urbanic-btn);
-      box-shadow: 0 6px 18px 0 rgba(250,182,172,.08);
-      transition: box-shadow .19s,transform .15s,background .19s,color .19s;
-      margin-bottom:2.3rem;
+      border-radius: 2em;
+      font-size: 1.1em;
       cursor: pointer;
+      transition: background .17s,box-shadow .17s, color .18s;
+      box-shadow: 0 8px 18px #ffe36c33;
+      margin-bottom:1em;
     }
-    .cta:hover {
-      background: linear-gradient(92deg,#ffb2ac 15%,#ffc542 60%);
-      color: #293057;
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 8px 22px 0 rgba(250,182,172,.16);
+    .cta-btn:hover {
+      background: linear-gradient(100deg,#ffb2ac 50%,#ffe36c 100%);
+      color: #002a51;
+      transform:scale(1.03);
     }
+    .tab-page {
+      display: none;
+      animation: fadein .45s;
+      margin-bottom: 2.8em;
+    }
+    .tab-page.active {display:block;}
+    @keyframes fadein { from{ opacity:0;transform:translateY(32px);} to{opacity:1;transform:none;} }
+    /* Urbanic-style cards */
     .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-      gap: 2.3rem;
-      justify-content: center;
-      margin: 3.5rem 0 1.5rem 0;
-      padding: 0 1rem;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:2em;
+      padding:1.5em 0 1em 0;
     }
     .service-card {
-      background: #fff;
-      border-radius: 24px;
+      background: var(--urbanic-card);
+      border-radius: 1.55em;
       box-shadow: var(--urbanic-shadow);
-      padding: 2.1rem 1.1rem 1.6rem 1.1rem;
-      text-align: center;
-      transition: box-shadow .18s,transform .18s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.7rem;
-      min-height: 220px;
-      position: relative;
+      padding:1.7em 1em 1.3em 1em;
+      text-align:center;
+      display:flex; flex-direction:column; align-items:center;
+      gap:.6em;
+      transition: box-shadow .16s, transform .15s;
     }
     .service-card .icon {
-      font-size: 2.8em;
-      margin-bottom: .6em;
-      margin-top: -.5em;
-      background: linear-gradient(90deg,#ffb2ac 60%,#ffc542 100%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 2em;
+      margin-bottom: 0.53em;
+      margin-top: -.3em;
+      background: linear-gradient(90deg,#ffb2ac 40%,#ffe36c 100%);
+      background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-fill-color:transparent;
     }
-    .service-card .srv-title {
-      font-weight: 900;
-      font-size: 1.15em;
-      color: var(--urbanic-blue);
-      margin-bottom: .2em;
-    }
-    .service-card .srv-desc {
-      font-size: 1em;
-      color: #6d7a91;
-      margin-bottom: .3em;
-      min-height: 1.6em;
-    }
-    .service-card .srv-price {
-      color: var(--urbanic-pink);
-      font-weight: 700;
-      margin: .4em 0;
-    }
+    .service-card .srv-title { font-weight: 800; font-size: 1.12em; color: var(--urbanic-main);}
+    .service-card .srv-desc { font-size: .98em; color: #636185; min-height: 2.1em; font-weight: 500;}
+    .service-card .srv-price {color: var(--urbanic-aux1); font-weight: 700;}
     .service-card .book-btn {
-      background: var(--urbanic-btn);
-      color: #293057;
-      border: none;
-      border-radius: 18px;
-      padding: 0.45em 1.7em;
-      font-weight:700;
-      font-size: 1em;
-      cursor: pointer;
-      margin-top: .54em;
-      box-shadow: 0 1px 4px 0 #ffb2ac40;
-      transition: background .14s;
+      background: var(--urbanic-tabactive);
+      padding:.49em 1.8em; border:none; border-radius: 16px;color:#25211d;
+      font-weight:700;font-size:1em;box-shadow:0 1px 4px #ffb2ac28;cursor:pointer;
+      margin-top:.5em;transition:background .15s;
     }
-    .service-card .book-btn:hover { background: linear-gradient(92deg,#ffc542 30%,#ffb2ac 100%);}
-    .why-us-bar {
-      margin: 3.8rem 0 0 0;
-      display: flex;
-      flex-wrap:wrap;
-      gap: 2.7rem;
-      justify-content: center;
-      font-weight:700;
-      font-size:1.13em;
+    .service-card .book-btn:hover{ background: var(--urbanic-main); color:#fff;}
+    .icon-how-grid {
+      display:flex;flex-wrap:wrap;justify-content:center;gap:2em;margin:2em 0 1em 0;
+    }
+    .icon-how-step {
+      background: #fff;
+      border-radius: 15px;
+      padding:1.1em 1em 1.1em 1em;
+      box-shadow:0 2px 16px #ffe36c11;
+      text-align:center;
+      width:150px;
+      min-width:115px;
+    }
+    .icon-how-step i { font-size:1.5em; color:var(--urbanic-blue);}
+    .icon-how-step span { display:block; margin-top:.7em;font-weight:700;font-size:1em;color:#282455;}
+    .why-bar {
+      margin:2em auto 0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.6em;max-width:860px;
       background: #fffbe9;
-      border-radius:1.4em;
-      box-shadow: var(--urbanic-shadow);
-      padding: 1.5em .5em;
-      color: #838025;
-      letter-spacing:.01em;
+      border-radius: .95em;
+      box-shadow: 0 4px 20px #fc0b0011;
+      padding: 1.4em 1.2em;
+      color: #786b26;font-weight:700;font-size:1.01em;text-align:center;
     }
-    .sticky-cta {
-      position: fixed;
-      bottom: 1.1rem;
-      right: 1.1rem;
-      z-index: 22;
-      background: var(--urbanic-pink);
-      color: #fff;
-      border-radius: 28px;
-      font-size: 1.6em;
-      padding: .6em .9em;
-      box-shadow: 0 2px 12px #b07b6d11;
-      font-weight:900;
-      border: none;
-      cursor: pointer;
-      transition: background .17s;
-      display: inline-flex;
-      align-items: center;
+    /* Bottom Nav */
+    .urbanic-bar {
+      position:fixed;
+      z-index:222;
+      left:0;right:0;bottom:0;
+      height:66px;max-width:575px;
+      margin:auto;
+      display:flex;
+      justify-content:space-evenly;
+      align-items:center;
+      background:var(--urbanic-bar);
+      box-shadow:var(--bar-shadow);
+      border-radius:32px 32px 0 0;
+      font-size:1.15em;
+      transition: background .22s;
     }
-    .sticky-cta:hover { background: var(--urbanic-blue);}
+    .urbanic-tab {
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      color:#b0b4b9;
+      text-decoration:none;
+      font-weight:700;
+      cursor:pointer;
+      padding:.3em 0;
+      transition: color .24s;
+      position:relative;
+    }
+    .urbanic-tab.active, .urbanic-tab:focus, .urbanic-tab:hover {
+      color: var(--urbanic-main);
+    }
+    .urbanic-tab.active::before {
+      content:'';
+      position:absolute;
+      top:-12px; left:50%;transform:translateX(-50%);
+      width:38px;height:6px;
+      background: var(--urbanic-tabactive);
+      border-radius: 6px;
+      z-index:2;
+      box-shadow:0 2px 8px #ffe36c29;
+    }
+    .urbanic-tab-label{font-size:.87em;margin-top:.24em}
+    .urbanic-nav-hide { display:none !important }
     @media (max-width:700px){
-      .hero {margin-top:1rem;}
-      .hero h1 {font-size:1.4rem;}
-      .card-grid {gap:1.2rem;grid-template-columns:1fr;}
-      nav {gap:1rem; font-size:.99em;}
-      .why-us-bar{font-size:.98em;}
+      header {
+        padding-bottom:.5em;
+      }
+      .hero-banner h1 {font-size:1.23rem;}
+      .icon-how-grid {gap:1.1em;}
+      .why-bar{grid-template-columns:1fr;}
+      .urbanic-bar{font-size:.98em;}
+    }
+    @media (max-width:575px){
+      .urbanic-bar{max-width:100vw;}
+      body{padding-bottom:85px;}
+      .card-grid{gap:.85em;}
     }
   </style>
 </head>
 <body>
   <header>
     <div class="urbanic-logo"><i class="fa-solid fa-house-chimney"></i> urbanseva</div>
-    <nav>
-      <a href="#" class="active">Home</a>
-      <a href="#">Services</a>
-      <a href="#">Book</a>
-      <a href="#">Partners</a>
-      <a href="#">About</a>
-      <a href="#">Contact</a>
-    </nav>
   </header>
-  <main>
-    <section class="hero">
+  <div class="tab-page active" id="home">
+    <div class="hero-banner">
       <h1>Home Services, Urbanic Style</h1>
-      <div class="hero-desc">
-        Reliable maids, plumbers &amp; electricians near you — Book instantly with UrbanSEVA.<br>
-        Fixed pricing. Verified professionals. Satisfaction, always.
+      <p>Reliable maids, plumbers &amp; electricians near you — Book instantly with UrbanSEVA. <br>Fixed pricing. Verified professionals. Satisfaction, always.</p>
+      <button class="cta-btn" onclick="switchTab(2)">Book a Service</button>
+    </div>
+    <div class="icon-how-grid">
+      <div class="icon-how-step">
+        <i class="fa-solid fa-list-check"></i>
+        <span>Choose Service</span>
       </div>
-      <button class="cta">Book a Service</button>
-    </section>
+      <div class="icon-how-step">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Select Time Slot</span>
+      </div>
+      <div class="icon-how-step">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Get Verified Pro</span>
+      </div>
+    </div>
     <div class="card-grid">
       <div class="service-card">
         <div class="icon">🧹</div>
         <div class="srv-title">Cleaning</div>
-        <div class="srv-desc">Home or office cleaning</div>
+        <div class="srv-desc">Home/office cleaning</div>
         <div class="srv-price">From ₹499</div>
-        <button class="book-btn">Book Now</button>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
       </div>
       <div class="service-card">
         <div class="icon">⚡</div>
         <div class="srv-title">Electrician</div>
         <div class="srv-desc">Switch, fan, wiring issues</div>
         <div class="srv-price">From ₹149</div>
-        <button class="book-btn">Book Now</button>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
       </div>
       <div class="service-card">
         <div class="icon">🚰</div>
         <div class="srv-title">Plumber</div>
         <div class="srv-desc">Tap, pipe repairs & more</div>
         <div class="srv-price">From ₹149</div>
-        <button class="book-btn">Book Now</button>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
       </div>
       <div class="service-card">
         <div class="icon">👩‍🍳</div>
         <div class="srv-title">Maid</div>
         <div class="srv-desc">Daily/weekly/monthly help</div>
         <div class="srv-price">From ₹299/day</div>
-        <button class="book-btn">Book Now</button>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
       </div>
       <div class="service-card">
         <div class="icon">❄️</div>
         <div class="srv-title">AC Service</div>
-        <div class="srv-desc">Cooling issues, gas refill</div>
+        <div class="srv-desc">Cooling/gas refill</div>
         <div class="srv-price">From ₹499</div>
-        <button class="book-btn">Book Now</button>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
       </div>
       <div class="service-card">
         <div class="icon">🎨</div>
         <div class="srv-title">Painter</div>
         <div class="srv-desc">Expert home painting</div>
         <div class="srv-price">On Request</div>
-        <button class="book-btn">Book Now</button>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
       </div>
     </div>
-    <div class="why-us-bar">
+    <div class="why-bar">
       <div>✅ Verified Workers</div>
       <div>💰 Fixed Pricing</div>
       <div>⏰ On-Time Service</div>
       <div>🌟 Satisfaction Guarantee</div>
     </div>
-    <button class="sticky-cta"><i class="fa-solid fa-bolt"></i> Book</button>
-  </main>
-  <footer style="margin-top:2.7rem;text-align:center;padding:2.5rem 0 1.2rem 0;background:#fff;box-shadow:0 -1px 12px #30233b09;font-size:1.04em;">
-    UrbanSEVA &copy; 2025 | Built for India | Designed in Urbanic style
+  </div>
+  <div class="tab-page" id="services">
+    <div class="hero-banner">
+      <h2 style="font-size:2rem;font-weight:900;color:#005cef;margin-top:0;">Our Services</h2>
+      <p>Transparent pricing. Click "Book Now" on anything you need.</p>
+    </div>
+    <div class="card-grid">
+      <div class="service-card">
+        <div class="icon">🧹</div>
+        <div class="srv-title">Home Cleaning</div>
+        <div class="srv-desc">Deep clean for 1BHK/2BHK</div>
+        <div class="srv-price">From ₹499</div>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
+      </div>
+      <div class="service-card">
+        <div class="icon">⚡</div>
+        <div class="srv-title">Electrician</div>
+        <div class="srv-desc">Switch, fan, wiring issues</div>
+        <div class="srv-price">From ₹149</div>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
+      </div>
+      <div class="service-card">
+        <div class="icon">🚰</div>
+        <div class="srv-title">Plumber</div>
+        <div class="srv-desc">Tap, pipe, leakage repair</div>
+        <div class="srv-price">From ₹149</div>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
+      </div>
+      <div class="service-card">
+        <div class="icon">👩‍🍳</div>
+        <div class="srv-title">Maid</div>
+        <div class="srv-desc">Daily/weekly/monthly help</div>
+        <div class="srv-price">From ₹299/day</div>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
+      </div>
+      <div class="service-card">
+        <div class="icon">❄️</div>
+        <div class="srv-title">AC Service</div>
+        <div class="srv-desc">Cooling/gas refill</div>
+        <div class="srv-price">From ₹499</div>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
+      </div>
+      <div class="service-card">
+        <div class="icon">🎨</div>
+        <div class="srv-title">Painter</div>
+        <div class="srv-desc">Interior/exterior painting</div>
+        <div class="srv-price">On Request</div>
+        <button class="book-btn" onclick="switchTab(2)">Book Now</button>
+      </div>
+    </div>
+  </div>
+  <div class="tab-page" id="booking">
+    <div class="hero-banner">
+      <h2 style="color:#005cef;font-weight:900;font-size:2em;">Book a Service</h2>
+      <p style="max-width:400px;">Just fill out the form to get started.<br>We’ll confirm on WhatsApp or call soon.</p>
+    </div>
+    <form class="form-block" id="bookForm" autocomplete="off" style="background:#fff;max-width:380px;margin:1.1em auto 2em auto;border-radius:1.4em;box-shadow:0 2px 14px #95005b08;padding:2em 1.1em;display:flex;flex-direction:column;gap:1.05em;">
+      <input name="name" type="text" required placeholder="Name" style="padding:.84em 1em;">
+      <input name="phone" type="tel" required placeholder="Phone Number" style="padding:.84em 1em;">
+      <input name="addr" type="text" required placeholder="Address / Locality" style="padding:.84em 1em;">
+      <select name="service" required style="padding:.84em 1em;">
+        <option value="">Select Service Type</option>
+        <option>Home Cleaning</option>
+        <option>Electrician</option>
+        <option>Plumber</option>
+        <option>Maid</option>
+        <option>AC Service</option>
+        <option>Painter</option>
+      </select>
+      <input name="datetime" type="datetime-local" required style="padding:.84em 1em;">
+      <textarea name="notes" placeholder="Any Notes" style="padding:.84em 1em;min-height:62px;border-radius:1.1em;"></textarea>
+      <button type="submit" style="background:linear-gradient(100deg,#ffb2ac 60%,#ffe36c 100%);color:#24261c;font-weight:900;">Submit</button>
+      <small style="margin:0 auto 0 auto;">Or <a href="https://wa.me/91xxxxxxxxxx?text=I%20want%20to%20book%20a%20service" target="_blank">book on WhatsApp</a></small>
+    </form>
+  </div>
+  <div class="tab-page" id="partners">
+    <div class="hero-banner">
+      <h2 style="color:#005cef;font-weight:900;font-size:2em;">Become a Partner</h2>
+      <p style="max-width:400px;">Join as a verified UrbanSEVA pro.<br>Apply below and our team will contact you.</p>
+    </div>
+    <form class="form-block" id="partnerForm" autocomplete="off" style="background:#fff;max-width:380px;margin:1.1em auto 2em auto;border-radius:1.3em;box-shadow:0 2px 14px #95005b08;padding:2em 1.1em;display:flex;flex-direction:column;gap:1.05em;">
+      <input type="text" required placeholder="Name" style="padding:.84em 1em;">
+      <input type="text" required placeholder="Mobile Number" style="padding:.84em 1em;">
+      <input type="text" required placeholder="City/Area" style="padding:.84em 1em;">
+      <select required style="padding:.84em 1em;">
+        <option>Type of Service</option>
+        <option>Plumber</option>
+        <option>Electrician</option>
+        <option>Cleaner</option>
+        <option>Maid</option>
+        <option>Painter</option>
+        <option>AC Mechanic</option>
+      </select>
+      <input type="number" min="0" placeholder="Experience (Years)" style="padding:.84em 1em;">
+      <input type="file" accept="image/*,.pdf" style="padding:.84em 0;">
+      <button type="submit" style="background:linear-gradient(100deg,#ffe36c 60%,#ffb2ac 100%);color:#1c2241;font-weight:900;">Submit</button>
+    </form>
+  </div>
+  <div class="tab-page" id="about">
+    <div class="hero-banner">
+      <h2 style="font-size:2em;color:#005cef;font-weight:900;">About UrbanSEVA</h2>
+      <p>We started UrbanSEVA to make daily life easier. Finding trusted household help in smaller cities is tough — we're here to fix that.<br>
+      <b>Vision:</b> Organize India’s home services market.<br>
+      <b>Founder:</b> Pranav Phadtare, working professional who personally faced this issue.
+      </p>
+    </div>
+  </div>
+  <div class="tab-page" id="contact">
+    <div class="hero-banner">
+      <h2 style="font-size:2em;color:#005cef;font-weight:900;">Contact & Support</h2>
+      <p>WhatsApp, email, or DM us 9AM-8PM Mon–Sat.</p>
+    </div>
+    <div class="form-block" style="background:#fff;max-width:370px;margin:1.1em auto 2em auto;border-radius:1.2em;box-shadow:0 2px 10px #005cef0c;padding:2em 1.1em;display:flex;flex-direction:column;gap:.88em;">
+      <a href="https://wa.me/91xxxxxxxxxx" target="_blank" class="cta-btn" style="margin-bottom:.8em;font-size:1.14rem;background:linear-gradient(92deg,#ffb2ac 15%,#ffc542 60%);color:#003027;">WhatsApp Us</a>
+      <form id="supportForm">
+        <input type="email" placeholder="Email" required style="padding:.84em 1em;">
+        <textarea placeholder="Your message" required style="padding:.84em 1em;min-height:54px;border-radius:.72em;"></textarea>
+        <button type="submit" style="background:linear-gradient(100deg,#ffb2ac 80%,#ffe36c 100%);color:#1c2241;font-weight:900;">Submit</button>
+      </form>
+      <div style="font-size:1.03em;margin-top:1.1em;">
+        Instagram: <a href="https://instagram.com/urbanseva" target="_blank">@urbanseva</a>
+      </div>
+      <div style="color:#b0b4b9;">Operating Hours: Mon–Sat, 9 AM – 8 PM</div>
+    </div>
+  </div>
+  <footer style="margin-top:2.5em;text-align:center;padding:1.7em 0 .7em 0;background:#fff;border-radius:2em 2em 0 0;box-shadow:0 -1px 12px #30233b09;font-size:.99em;color:#515e6c;">
+    UrbanSEVA &copy; 2025 | Trusted Home Services | Designed with an Urbanic touch
   </footer>
+  <div class="urbanic-bar" id="tabBar">
+    <div class="urbanic-tab active" data-tab="home" onclick="switchTab(0)"><i class="fa-solid fa-house"></i><span class="urbanic-tab-label">Home</span></div>
+    <div class="urbanic-tab" data-tab="services" onclick="switchTab(1)"><i class="fa-solid fa-table-cells-large"></i><span class="urbanic-tab-label">Services</span></div>
+    <div class="urbanic-tab" data-tab="booking" onclick="switchTab(2)"><i class="fa-solid fa-bolt"></i><span class="urbanic-tab-label">Book</span></div>
+    <div class="urbanic-tab" data-tab="partners" onclick="switchTab(3)"><i class="fa-solid fa-user-plus"></i><span class="urbanic-tab-label">Partners</span></div>
+    <div class="urbanic-tab" data-tab="about" onclick="switchTab(4)"><i class="fa-solid fa-circle-info"></i><span class="urbanic-tab-label">About</span></div>
+    <div class="urbanic-tab" data-tab="contact" onclick="switchTab(5)"><i class="fa-solid fa-phone"></i><span class="urbanic-tab-label">Contact</span></div>
+  </div>
   <script>
-    // Just scroll to the top on Book Now/Book click for demo
-    document.querySelectorAll('.book-btn,.cta,.sticky-cta').forEach(btn=>{
-      btn.addEventListener('click',() => {
-        alert('Booking system coming soon!');
-        window.scrollTo({top:0,left:0,behavior:'smooth'});
-      });
-    });
+    const tabPages = document.querySelectorAll('.tab-page');
+    const tabBtns = document.querySelectorAll('.urbanic-tab');
+    function switchTab(i){
+      tabPages.forEach((el,j)=>{el.classList.toggle('active',i===j);});
+      tabBtns.forEach((el,j)=>{el.classList.toggle('active',i===j);});
+      window.scrollTo(0,0);
+    }
+    document.getElementById('bookForm').onsubmit = function(e){
+      e.preventDefault();
+      const name = this.name.value, service = this.service.value;
+      alert(`Thank you ${name}! Your ${service} service request is confirmed. Our team will contact you shortly.`);
+      this.reset();
+      switchTab(0);
+    };
+    document.getElementById('partnerForm').onsubmit = function(e){
+      e.preventDefault();
+      alert('Our team will contact you for verification soon. Thank you for your interest!');
+      this.reset();
+      switchTab(0);
+    };
+    document.getElementById('supportForm').onsubmit = function(e){
+      e.preventDefault();
+      alert('Thank you! We have received your message and will get back to you soon.');
+      this.reset();
+      switchTab(0);
+    };
   </script>
 </body>
 </html>
